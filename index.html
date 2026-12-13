@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>SMART CAMPUS</h2>
+    <p>Student Management Portal</p>
+</header>
+
+<div class="layout">
+    <aside>
+        <h3>Student Menu</h3>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button onclick="showPage('units')">Register Units</button>
+        <button onclick="showPage('fees')">Fee Payment</button>
+        <button onclick="showPage('clearance')">Clearance</button>
+        <button onclick="showPage('evaluation')">Lecture Evaluation</button>
+        <button onclick="showPage('hospital')">Hospital Appointments</button>
+        <button onclick="showPage('financials')">Financial Statement</button>
+    </aside>
+
+    <main>
+        <section id="dashboard" class="page active">
+            <h2>Student Dashboard</h2>
+            <p>Welcome to Smart Campus!</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Student Name</h3>
+                    <p>John Kamau</p>
+                </div>
+                <div class="card">
+                    <h3>Registration Number</h3>
+                    <p>BIT/001/2026</p>
+                </div>
+                <div class="card">
+                    <h3>Fee Balance</h3>
+                    <p id="dashboardBalance">KES 45,000</p>
+                </div>
+                <div class="card">
+                    <h3>Registered Units</h3>
+                    <p id="unitCount">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="units" class="page">
+            <h2>Unit Registration</h2>
+            <form id="unitForm">
+                <input id="unitCode" placeholder="Unit Code" required>
+                <input id="unitName" placeholder="Unit Name" required>
+                <button type="submit">Register Unit</button>
+            </form>
+            <h3>My Registered Units</h3>
+            <ul id="unitList"></ul>
+        </section>
+
+        <section id="fees" class="page">
+            <h2>Fee Payment</h2>
+            <h3>Current Balance: <span id="feeBalance">KES 45,000</span></h3>
+            <form id="paymentForm">
+                <input type="number" id="paymentAmount"
+                       placeholder="Amount in KES" min="1" required>
+                <button type="submit">Record Demo Payment</button>
+            </form>
+            <p id="paymentMessage">
+                Demo only: no real money is transferred.
+            </p>
+        </section>
+
+        <section id="clearance" class="page">
+            <h2>Student Clearance</h2>
+            <p>Track your clearance progress.</p>
+            <div id="clearanceList"></div>
+        </section>
+
+        <section id="evaluation" class="page">
+            <h2>Lecture Evaluation</h2>
+            <form id="evaluationForm">
+                <input id="lecturer" placeholder="Lecturer Name" required>
+                <input id="course" placeholder="Unit Name" required>
+                <label>Teaching Rating (1-5)</label>
+                <select id="rating" required>
+                    <option value="">Select rating</option>
+                    <option value="1">1 - Poor</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="3">3 - Good</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="5">5 - Excellent</option>
+                </select>
+                <textarea id="feedback"
+                          placeholder="Your feedback"></textarea>
+                <button type="submit">Submit Evaluation</button>
+            </form>
+            <p id="evaluationMessage"></p>
+        </section>
+
+        <section id="hospital" class="page">
+            <h2>Hospital Appointments</h2>
+            <form id="appointmentForm">
+                <input id="patientName" placeholder="Student Name" required>
+                <input type="date" id="appointmentDate" required>
+                <select id="appointmentType" required>
+                    <option value="">Select service</option>
+                    <option>General consultation</option>
+                    <option>Dental appointment</option>
+                    <option>Medical check-up</option>
+                    <option>Follow-up appointment</option>
+                </select>
+                <button type="submit">Request Appointment</button>
+            </form>
+            <h3>My Appointments</h3>
+            <ul id="appointmentList"></ul>
+        </section>
+
+        <section id="financials" class="page">
+            <h2>Financial Statement</h2>
+            <p>Total outstanding balance:
+                <strong id="financialBalance">KES 45,000</strong>
+            </p>
+            <h3>Transaction History</h3>
+            <ul id="transactionList"></ul>
+        </section>
+    </main>
+</div>
+
+<footer>
+    <p>Smart Campus Student Portal | 2026</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
